@@ -6,8 +6,10 @@ const tourRouter = require('./routes/tourRoutes');
 const userRouter = require('./routes/userRoutes');
 
 //1. MIDDLEWARES
+console.log(process.env.NODE_ENV)
+if (process.env.NODE_ENV === 'development'){
 app.use(morgan('dev'));
-
+}
 app.use(express.json());
 
 app.use((req, res, next) => {

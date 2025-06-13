@@ -13,6 +13,7 @@
   "author": "Sarthak Band",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^16.5.0",
     "express": "^4.21.2",
     "morgan": "^1.10.0"
   }
