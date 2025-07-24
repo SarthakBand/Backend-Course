@@ -6,7 +6,18 @@ const Tour = require('./../models/tourModel');
 
 exports.getAllTours = async (req, res) => {
   try {
-    const tours = await Tour.find();
+    //Build Query
+    const queryObj = { ...req.query };
+    const excludedFields = ['page', 'sort', 'limit', 'fields'];
+    excludedFields.forEach(el => delete queryObj[el]);
+
+    const query = Tour.find(queryObj);
+    // const tours = await Tour.find().where('duration').equals(5).where('difficulty').equals('easy')
+
+    //Execute Query
+    const tour = await query;
+
+    //Send a response
     res.status(200).json({
       status: 'success',
       results: tours.length,
@@ -24,7 +35,7 @@ exports.getAllTours = async (req, res) => {
 
 exports.getTour = async (req, res) => {
   try {
-    const tour = await Tour.findById(req.params.id,req.body);
+    const tour = await Tour.findById(req.params.id, req.body);
     // Tour.findOne({ _id : req.params.id })
 
     res.status(200).json({
@@ -60,17 +71,18 @@ exports.createTour = async (req, res) => {
 
 exports.updateTour = async (req, res) => {
   try {
-    const tour = await Tour.findByIdAndUpdate(req.params.id,req.body,{
-      new : true,
-      runValidators : true
-    })
+    const tour = await Tour.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
     res.status(200).json({
       status: 'Success',
       data: {
-        tour
-      }
+        tour,
+      },
     });
-  }  catch (err){res.status(400).json({
+  } catch (err) {
+    res.status(400).json({
       status: 'Failed',
       message: 'Invalid data sent !!!!',
     });
@@ -78,17 +90,17 @@ exports.updateTour = async (req, res) => {
 };
 
 exports.deleteTour = async (req, res) => {
-try {
-   await Tour.findByIdAndDelete(req.params.id);
+  try {
+    await Tour.findByIdAndDelete(req.params.id);
 
-   res.status(200).json({
+    res.status(200).json({
       status: 'Success',
-      data: null
+      data: null,
     });
-}catch (err) {
-      res.status(400).json({
+  } catch (err) {
+    res.status(400).json({
       status: 'Failed',
       message: 'Invalid data sent !!!!',
-})
-}
+    });
+  }
 };
