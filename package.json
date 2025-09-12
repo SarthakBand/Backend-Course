@@ -5,8 +5,8 @@
   "main": "app.js",
   "scripts": {
     "start": "nodemon server.js",
-    "start:prod": "NODE_ENV=production nodemon server.js",
-    "debug" : "ndb server.js"
+    "start:prod": "cross-env NODE_ENV=production nodemon server.js",
+    "debug": "ndb server.js"
   },
   "repository": {
     "type": "git",
@@ -15,11 +15,14 @@
   "author": "Sarthak Band",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^16.5.0",
+    "dotenv": "^16.6.1",
     "express": "^4.21.2",
     "mongoose": "^5.13.23",
     "morgan": "^1.10.0",
     "slugify": "^1.6.6",
     "validator": "^13.15.15"
+  },
+  "devDependencies": {
+    "cross-env": "^10.0.0"
   }
 }
