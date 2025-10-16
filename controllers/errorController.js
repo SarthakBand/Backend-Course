@@ -1,5 +1,9 @@
 const AppError = require('./../utils/appError');
 
+const handleJWTExpiredError = () => new AppError('Expired token. Please login again !', 401)
+
+const handleJWTError = () => new AppError('Invalid token. Please login again !', 401)
+
 const handleCastErrorDB = (err) => {
   const message = `Invalid ${err.path} : ${err.value}`;
   return new AppError(message, 400);
@@ -72,7 +76,15 @@ module.exports = (err, req, res, next) => {
     error = handleValidationErrorDB(error)
   }
 
+  if (error.name === 'JsonWebTokenError'){
+    console.log('JsonWebTokenError Error Occured')
+    error = handleJWTError()
+  }
 
+  if (error.name === 'TokenExpiredError'){
+    console.log('TokenExpiredError Error Occured')
+    error = handleJWTExpiredError()
+  }
     sendErrorProd(error, res);
   }
 };
